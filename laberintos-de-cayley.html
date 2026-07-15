@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laberintos de Cayley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Laberintos de <span>Cayley</span></h1>
+  </div>
+  <div class="group-select-wrap">
+    <label for="groupSelect">Grupo</label>
+    <select id="groupSelect"></select>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- LEFT PANEL -->
+  <div class="panel" id="leftPanel">
+    <div class="section">
+      <div class="section-title">Posición actual</div>
+      <div class="pos-card">
+        <div class="el-eyebrow">Elemento</div>
+        <div class="el-label" id="curLabel">0</div>
+        <div class="el-sub" id="curSub">identidad (neutro)</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Movimientos</div>
+      <div class="move-grid" id="moveGrid"></div>
+      <div class="mul-toggle" id="mulToggle"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Palabra de grupo</div>
+      <div class="word-box" id="wordBox">ε</div>
+      <div class="word-steps" id="wordSteps">0 pasos</div>
+      <div class="word-warn" id="wordWarn"></div>
+      <button class="reset-btn" id="resetBtn">↺ Volver a identidad</button>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Modo desafío</div>
+      <button class="challenge-btn" id="challengeBtn"> Nuevo desafío</button>
+      <div id="challengeInfo"></div>
+    </div>
+  </div>
+
+  <div class="panel center-panel">
+    <div class="graph-wrap">
+      <svg id="graphSvg" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="panel" id="rightPanel">
+    <div class="section">
+      <div class="section-title">Subgrupos</div>
+      <div class="placeholder" style="margin-top:-6px; margin-bottom:8px;">Click para resaltar</div>
+      <div class="subgroup-list" id="subgroupList"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Cosets de H</div>
+      <div id="cosetPanel"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Homomorfismos</div>
+      <div id="homoPanel"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Teoremas en acción</div>
+      <div id="theoremPanel"></div>
+    </div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>
+
+
